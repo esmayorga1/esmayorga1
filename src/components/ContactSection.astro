@@ -1,0 +1,211 @@
+---
+import { profile } from '../data/cv';
+---
+
+<section id="contacto" class="border-t border-slate-200/80 dark:border-slate-800/70">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+    <div class="reveal relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-8 shadow-xl sm:p-10 lg:p-12 dark:border-slate-800 dark:bg-slate-900/80">
+      <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-emerald-500/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-cyan-500/10 blur-3xl"></div>
+
+      <div class="relative grid gap-10 lg:grid-cols-12">
+        <!-- Left Info -->
+        <div class="lg:col-span-6">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">
+            06 // Contacto Directo
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl dark:text-white">
+            ¿Construimos un proyecto geoespacial o de software juntos?
+          </h2>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
+            Abierto a oportunidades laborales, consultorías en SIG / evaluación de imágenes y proyectos de desarrollo web, automatización o bases de datos espaciales.
+          </p>
+
+          <div class="mt-6 space-y-3">
+            <!-- Email card -->
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Correo electrónico</p>
+                <a href={`mailto:${profile.email}`} class="block truncate text-sm font-semibold text-slate-900 hover:text-emerald-600 dark:text-white dark:hover:text-emerald-400">
+                  {profile.email}
+                </a>
+              </div>
+              <button
+                type="button"
+                data-copy={profile.email}
+                data-copy-label="Correo"
+                class="no-print shrink-0 cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-emerald-500 dark:hover:text-emerald-400"
+              >
+                Copiar
+              </button>
+            </div>
+
+            <!-- Phone / WhatsApp card -->
+            <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
+              <div class="min-w-0">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Teléfono / WhatsApp</p>
+                <a href={`tel:${profile.phoneRaw}`} class="block text-sm font-semibold text-slate-900 hover:text-emerald-600 dark:text-white dark:hover:text-emerald-400">
+                  {profile.phoneDisplay}
+                </a>
+              </div>
+              <div class="no-print flex shrink-0 gap-2">
+                <button
+                  type="button"
+                  data-copy={profile.phoneDisplay}
+                  data-copy-label="Teléfono"
+                  class="cursor-pointer rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-500 hover:text-emerald-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                >
+                  Copiar
+                </button>
+                <a
+                  href={profile.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-500 dark:bg-emerald-500 dark:text-slate-950"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <!-- GitHub + Location -->
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center justify-between rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 transition-colors hover:border-emerald-500/50 dark:border-slate-800 dark:bg-slate-950/60"
+              >
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">GitHub</p>
+                  <p class="text-sm font-semibold text-slate-900 dark:text-white">@esmayorga1</p>
+                </div>
+                <svg class="h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </a>
+
+              <div class="rounded-xl border border-slate-200 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-950/60">
+                <p class="font-mono text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Ubicación</p>
+                <p class="text-sm font-semibold text-slate-900 dark:text-white">{profile.location}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Quick Message Composer (functional mailto) -->
+        <div class="no-print lg:col-span-6">
+          <form
+            id="contact-form"
+            class="flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-6 dark:border-slate-800 dark:bg-slate-950/60"
+          >
+            <div>
+              <h3 class="font-display text-lg font-bold text-slate-950 dark:text-white">
+                Enviar un mensaje rápido
+              </h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                Redacta tu mensaje aquí y se abrirá listo en tu cliente de correo hacia <span class="font-mono text-emerald-600 dark:text-emerald-400">{profile.email}</span>.
+              </p>
+
+              <div class="mt-4 space-y-3.5">
+                <div>
+                  <label for="sender-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Tu nombre o empresa
+                  </label>
+                  <input
+                    id="sender-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="Ej. María Gómez — Reclutamiento TI / SIG"
+                    class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <label for="sender-subject" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Asunto
+                  </label>
+                  <input
+                    id="sender-subject"
+                    name="subject"
+                    type="text"
+                    required
+                    placeholder="Ej. Oportunidad Especialista SIG / Desarrollador"
+                    class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  />
+                </div>
+
+                <div>
+                  <label for="sender-message" class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    Mensaje
+                  </label>
+                  <textarea
+                    id="sender-message"
+                    name="message"
+                    rows="3"
+                    required
+                    placeholder="Cuéntame brevemente sobre el rol o proyecto..."
+                    class="mt-1.5 w-full resize-none rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                  ></textarea>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="mt-5 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-md transition-all hover:bg-emerald-500 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400"
+            >
+              <span>Preparar correo</span>
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="border-t border-slate-200/80 bg-white/60 dark:border-slate-800/70 dark:bg-[#050810]">
+  <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 py-8 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
+    <div class="flex items-center gap-2">
+      <span class="font-display font-bold text-slate-800 dark:text-slate-200">{profile.fullName}</span>
+      <span>·</span>
+      <span class="font-mono">{profile.location}</span>
+    </div>
+
+    <div class="no-print flex items-center gap-4">
+      <a href="/cv-ats" class="font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+        Versión PDF / ATS
+      </a>
+      <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white">
+        GitHub
+      </a>
+      <span class="font-mono text-[11px] text-slate-400 dark:text-slate-500">Astro + Tailwind</span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline define:vars={{ targetEmail: profile.email }}>
+  const form = document.getElementById('contact-form');
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const formData = new FormData(form);
+    const name = String(formData.get('name') || '').trim();
+    const subject = String(formData.get('subject') || '').trim();
+    const message = String(formData.get('message') || '').trim();
+
+    const fullSubject = encodeURIComponent(`[Hoja de Vida] ${subject} — ${name}`);
+    const fullBody = encodeURIComponent(`Hola Edison,\n\n${message}\n\nSaludos,\n${name}`);
+    window.location.href = `mailto:${targetEmail}?subject=${fullSubject}&body=${fullBody}`;
+    if (window.showToast) {
+      window.showToast('Abriendo tu cliente de correo con el mensaje listo...');
+    }
+  });
+</script>
