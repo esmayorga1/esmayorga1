@@ -1,5 +1,6 @@
 ---
 import { profile } from '../data/cv';
+import { withBase } from '../utils/paths';
 ---
 
 <section id="contacto" class="border-t border-slate-200/80 dark:border-slate-800/70">
@@ -181,7 +182,7 @@ import { profile } from '../data/cv';
     </div>
 
     <div class="no-print flex items-center gap-4">
-      <a href="/cv-ats" class="font-medium text-emerald-700 hover:underline dark:text-emerald-400">
+      <a href={withBase('/cv-ats')} class="font-medium text-emerald-700 hover:underline dark:text-emerald-400">
         Versión PDF / ATS
       </a>
       <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 dark:hover:text-white">
