@@ -25,8 +25,9 @@ export interface EducationItem {
   degree: string;
   institution: string;
   location: string;
-  status: 'En curso' | 'Graduado';
+  status: 'Pendiente de título' | 'Graduado';
   area: 'Software' | 'Geoespacial' | 'Media Técnica';
+  note?: string;
 }
 
 export interface SkillCategory {
@@ -42,7 +43,7 @@ export interface ProjectItem {
   title: string;
   subtitle: string;
   period: string;
-  category: 'Teledetección' | 'SIG & Cartografía' | 'Automatización & IGAC' | 'Catastro';
+  category: 'Imágenes & Sensores' | 'Cartografía' | 'Automatización & IGAC' | 'Catastro';
   summary: string;
   details: string;
   deliverables: string[];
@@ -57,11 +58,11 @@ export interface ProjectItem {
 export const profile = {
   fullName: 'Edison Sebastián Mayorga Cifuentes',
   shortName: 'Edison Mayorga',
-  headline: 'Cartógrafo Especialista en SIG & Desarrollador de Software',
+  headline: 'Cartógrafo · Desarrollador de Aplicaciones Web y Móviles',
   tagline:
-    'Combino más de 7 años de trayectoria en cartografía, teledetección y control de calidad de imágenes (IGAC y sensores aerotransportados) con desarrollo de software web, móvil y automatización geoespacial.',
-  eyebrow: 'Cartografía · Teledetección · Ingeniería de Software',
-  availability: 'Disponible para proyectos y oportunidades en SIG / Desarrollo de Software',
+    'Combino más de 7 años de trayectoria en cartografía y validación de imágenes de dron, avión y satélite (IGAC y sector aéreo) con desarrollo de aplicaciones web/móviles. Desde 2026 hago parte del Grupo de Desarrollo e Innovación.',
+  eyebrow: 'Cartografía · Desarrollo e Innovación · Ingeniería de Software',
+  availability: 'Disponible para proyectos y oportunidades en Cartografía y Desarrollo de Software',
   location: 'Bogotá D.C., Colombia',
   coordinates: "4°36'35\"N · 74°04'54\"W",
   nationality: 'Colombiana',
@@ -73,22 +74,41 @@ export const profile = {
   githubHandle: 'github.com/esmayorga1',
   avatar: profileImage,
   aboutParagraphs: [
-    'Tecnólogo en Cartografía de la Universidad de Cundinamarca, Tecnólogo en Desarrollo de Aplicaciones Web y Móviles y estudiante de Ingeniería de Software en la Fundación Universitaria Ucompensar.',
-    'Cuento con sólida experiencia en producción, visualización, análisis y control de calidad de cartografía e imágenes adquiridas mediante sensores remotos (aéreos, satelitales, hiperespectrales y de dron), liderando validaciones técnicas bajo especificaciones y rendimientos del Instituto Geográfico Agustín Codazzi (IGAC).',
-    'Complemento mi perfil geoespacial con competencias en administración de bases de datos relacionales y espaciales (PostgreSQL, MySQL, Oracle) y programación de scripts, mapas interactivos y aplicaciones web/móviles con Python, JavaScript y PHP.',
+    'Tecnólogo en Cartografía de la Universidad de Cundinamarca, Tecnólogo en Desarrollo de Aplicaciones Web y Móviles y egresado de Ingeniería de Software en la Fundación Universitaria Ucompensar (materias y proyecto de grado culminados, pendiente de titulación).',
+    'Cuento con experiencia en producción, visualización, análisis y evaluación de calidad de imágenes adquiridas mediante dron, avión y satélite, participando en validaciones técnicas bajo especificaciones y rendimientos del Instituto Geográfico Agustín Codazzi (IGAC).',
+    'Desde 2026 hago parte del Grupo de Desarrollo e Innovación, integrando mi experiencia cartográfica con programación de scripts, mapas interactivos, desarrollo web/móvil (Python, JavaScript, PHP), bases de datos relacionales (PostgreSQL, MySQL y Oracle) y el uso de herramientas de inteligencia artificial y creación de agentes propios para optimizar flujos de trabajo.',
   ],
   metrics: [
-    { value: '+7 años', label: 'Experiencia geoespacial', detail: 'IGAC & sector aéreo (2018–2025)' },
-    { value: '4+ años', label: 'Trayectoria en el IGAC', detail: 'Subdirección Cartográfica y Geodésica' },
+    { value: '+8 años', label: 'Experiencia profesional', detail: 'IGAC & sector aéreo (2018–2026)' },
+    { value: '2026', label: 'Desarrollo e Innovación', detail: 'Integrante actual del grupo en IGAC' },
     { value: '3 títulos', label: 'Formación multidisciplinar', detail: 'Cartografía + Desarrollo de Software' },
-    { value: 'SIG + Dev', label: 'Perfil híbrido integral', detail: 'Teledetección, Datos y Automatización' },
+    { value: 'Geo + Dev', label: 'Perfil híbrido integral', detail: 'Cartografía, Datos y Desarrollo Web' },
   ],
 };
 
 export const experiences: ExperienceItem[] = [
   {
+    id: 'igac-2026',
+    role: 'Integrante - Grupo de Desarrollo e Innovación',
+    company: 'Instituto Geográfico Agustín Codazzi (IGAC)',
+    department: 'Grupo de Desarrollo e Innovación',
+    period: 'Ene 2026 - Actualidad',
+    exactDates: '27/01/2026 - Actualidad',
+    location: 'Bogotá D.C., Colombia',
+    summary:
+      'Miembro del Grupo de Desarrollo e Innovación desde el 27/01/2026, contribuyendo al desarrollo de soluciones tecnológicas, automatización de procesos y herramientas de software aplicadas a los flujos técnicos del instituto.',
+    highlights: [
+      'Participación en proyectos de desarrollo de software e innovación tecnológica para optimizar procesos técnicos y operativos.',
+      'Desarrollo de scripts, automatizaciones y soluciones web integrando bases de datos y datos geográficos.',
+      'Aplicación de herramientas de inteligencia artificial y creación de agentes personalizados para agilizar el desarrollo y los flujos de trabajo.',
+      'Aporte transversal uniendo la experiencia operativa en cartografía e imágenes con prácticas de ingeniería de software.',
+    ],
+    tags: ['Desarrollo e Innovación', 'Agentes de IA', 'Python', 'Desarrollo Web', 'Automatización', 'Bases de Datos', 'IGAC'],
+    featured: true,
+  },
+  {
     id: 'igac-2025',
-    role: 'Contratista — Evaluación y Procesamiento de Imágenes Geoespaciales',
+    role: 'Contratista - Evaluación y Procesamiento de Imágenes Geoespaciales',
     company: 'Instituto Geográfico Agustín Codazzi (IGAC)',
     department: 'Subdirección Cartográfica y Geodésica',
     period: 'Ene 2025 – Nov 2025',
@@ -97,23 +117,22 @@ export const experiences: ExperienceItem[] = [
     summary:
       'Apoyo técnico y a la gestión para la evaluación y procesamiento de insumos e imágenes adquiridas y gestionadas por el instituto para los proyectos estratégicos de la Subdirección Cartográfica y Geodésica.',
     highlights: [
-      'Evaluación técnica rigurosa de insumos aerofotográficos, satelitales y de sensores remotos conforme a especificaciones técnicas nacionales.',
+      'Evaluación técnica rigurosa de insumos e imágenes de dron, avión y satélite conforme a especificaciones técnicas nacionales.',
       'Procesamiento de imágenes geoespaciales asegurando cumplimiento de métricas de calidad y rendimientos operativos.',
       'Articulación con equipos técnicos multidisciplinarios para garantizar entregables cartográficos confiables.',
     ],
-    tags: ['Evaluación de Imágenes', 'Control de Calidad', 'ArcGIS / QGIS', 'ERDAS / Inpho', 'IGAC'],
-    featured: true,
+    tags: ['Imágenes Dron/Avión/Satélite', 'Control de Calidad', 'ArcGIS / QGIS', 'ERDAS / Inpho', 'IGAC'],
   },
   {
     id: 'igac-2024',
-    role: 'Contratista — Especialista en Evaluación y Procesamiento de Insumos',
+    role: 'Contratista - Evaluación y Procesamiento de Insumos e Imágenes',
     company: 'Instituto Geográfico Agustín Codazzi (IGAC)',
     department: 'Subdirección Cartográfica y Geodésica',
     period: 'Ene 2024 – Dic 2024',
     exactDates: '26/01/2024 – 25/12/2024',
     location: 'Bogotá D.C., Colombia',
     summary:
-      'Prestación de servicios especializados en evaluación de calidad y procesamiento de imágenes aéreas y satelitales adquiridas o gestionadas por el IGAC.',
+      'Prestación de servicios para la evaluación de calidad y procesamiento de imágenes aéreas y satelitales adquiridas o gestionadas por el IGAC.',
     highlights: [
       'Verificación radiométrica, geométrica y temática de productos de sensores remotos (aéreos, satelitales y dron).',
       'Ejecución de flujos de procesamiento técnico cumpliendo estándares de precisión y rendimientos de la subdirección.',
@@ -123,7 +142,7 @@ export const experiences: ExperienceItem[] = [
   },
   {
     id: 'igac-2023',
-    role: 'Contratista — Producción Cartográfica y Geodésica',
+    role: 'Contratista - Producción Cartográfica y Geodésica',
     company: 'Instituto Geográfico Agustín Codazzi (IGAC)',
     department: 'Subdirección Cartográfica y Geodésica',
     period: 'Abr 2023 – Dic 2023',
@@ -140,26 +159,26 @@ export const experiences: ExperienceItem[] = [
   },
   {
     id: 'igac-2021-2022',
-    role: 'Contratista — Escaneo Fotogramétrico y Procesamiento de Aerofotografías',
+    role: 'Contratista - Escaneo Fotogramétrico y Procesamiento de Aerofotografías',
     company: 'Instituto Geográfico Agustín Codazzi (IGAC)',
     department: 'Subdirección Cartográfica y Geodésica',
     period: 'May 2021 – Dic 2022',
     exactDates: '27/05/2021 – 30/12/2021 y 01/02/2022 – 20/12/2022',
     location: 'Bogotá D.C., Colombia',
     summary:
-      'Apoyo especializado al proceso de escaneo fotogramétrico de rollos de aerofotografías análogas, compresión de imágenes y generación de cartografía base a partir de ortofotomosaicos.',
+      'Apoyo técnico al proceso de escaneo fotogramétrico de rollos de aerofotografías análogas, compresión de imágenes y generación de cartografía base a partir de fotografías aéreas.',
     highlights: [
       'Digitalización fotogramétrica de alta precisión de archivos históricos de aerofotografía análoga.',
       'Compresión optimizada, catalogación y aseguramiento de calidad de grandes volúmenes de imágenes aéreas.',
-      'Digitalización de ortofotomosaicos para cartografía base a diferentes escalas y apoyo en análisis multitemporales.',
+      'Digitalización de fotografías aéreas para cartografía base a diferentes escalas.',
     ],
-    tags: ['Fotogrametría', 'Ortofotomosaicos', 'Escaneo Análogo', 'Compresión de Imágenes', 'QGIS / ArcGIS'],
+    tags: ['Fotogrametría', 'Fotografías Aéreas', 'Escaneo Análogo', 'Compresión de Imágenes', 'QGIS / ArcGIS'],
   },
   {
     id: 'quimbaya-2018-2021',
     role: 'Cartógrafo & Operador de Sensores Aerotransportados',
     company: 'Quimbaya Aerial Services S.A.S.',
-    department: 'Operaciones Aéreas y Teledetección',
+    department: 'Operaciones Aéreas y Sensores',
     period: 'Abr 2018 – May 2021',
     exactDates: '02/04/2018 – 14/05/2021',
     location: 'Colombia',
@@ -177,12 +196,13 @@ export const experiences: ExperienceItem[] = [
 
 export const education: EducationItem[] = [
   {
-    period: 'En curso',
+    period: 'Pendiente de título',
     degree: 'Ingeniería de Software',
     institution: 'Fundación Universitaria Ucompensar',
     location: 'Bogotá D.C., Colombia',
-    status: 'En curso',
+    status: 'Pendiente de título',
     area: 'Software',
+    note: 'Materias y proyecto de grado culminados; en espera de titulación.',
   },
   {
     period: '2025',
@@ -221,8 +241,8 @@ export const education: EducationItem[] = [
 export const skillCategories: SkillCategory[] = [
   {
     id: 'gis',
-    label: 'SIG, Teledetección & CAD',
-    shortLabel: 'SIG & Teledetección',
+    label: 'Cartografía, Imágenes & CAD',
+    shortLabel: 'Cartografía & CAD',
     description: 'Software especializado para análisis espacial, fotogrametría, producción cartográfica y procesamiento espectral.',
     skills: [
       'ArcGIS',
@@ -235,7 +255,6 @@ export const skillCategories: SkillCategory[] = [
       'LibreCAD',
       'Cartografía Base',
       'Modelos Geográficos',
-      'Análisis Multitemporal',
       'Imágenes Hiperespectrales',
     ],
   },
@@ -257,6 +276,20 @@ export const skillCategories: SkillCategory[] = [
       'Angular',
       'Desarrollo Web & Móvil',
       'Mapas Interactivos',
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'Inteligencia Artificial & Agentes',
+    shortLabel: 'IA & Agentes',
+    description: 'Uso práctico de herramientas de IA en el trabajo diario, automatización de tareas y diseño de agentes personalizados.',
+    skills: [
+      'Creación de Agentes de IA',
+      'Herramientas de IA para Desarrollo',
+      'Automatización de Flujos con IA',
+      'Diseño de Prompts (Prompting)',
+      'Asistentes Personalizados',
+      'Productividad Asistida por IA',
     ],
   },
   {
@@ -297,10 +330,10 @@ export const projects: ProjectItem[] = [
     title: 'Mapas de Ruido de Fusagasugá',
     subtitle: 'Modelamiento de niveles de presión sonora (dB)',
     period: 'Julio 2017',
-    category: 'SIG & Cartografía',
+    category: 'Cartografía',
     badge: 'Proyecto Meritorio',
     summary:
-      'Proyecto de grado meritorio en la Universidad de Cundinamarca orientado al mapeo e interpolación espacial de niveles de presión sonora en zonas urbanas de Fusagasugá mediante SIG.',
+      'Proyecto de grado meritorio en la Universidad de Cundinamarca orientado al mapeo e interpolación espacial de niveles de presión sonora en zonas urbanas de Fusagasugá mediante sistemas de información geográfica.',
     details:
       'Se levantaron y analizaron mediciones acústicas georreferenciadas en horario nocturno sobre las zonas 1 y 2 de la Comuna Occidental (escala 1:11.000, sistema Magna Colombia Bogotá), identificando focos críticos de intensidad sonora para apoyar decisiones de ordenamiento territorial y gestión ambiental.',
     deliverables: [
@@ -308,9 +341,9 @@ export const projects: ProjectItem[] = [
       'Identificación georreferenciada de puntos críticos de mayor y menor ruido',
       'Documento técnico publicado en el Repositorio Institucional UDEC',
     ],
-    technologies: ['ArcGIS', 'Interpolación Espacial', 'SIG Ambiental', 'Magna-Sirgas'],
+    technologies: ['ArcGIS', 'Interpolación Espacial', 'Cartografía Temática', 'Magna-Sirgas'],
     image: ruidoImg,
-    imageAlt: 'Mapa temático de niveles de presión sonora en Fusagasugá elaborado con SIG',
+    imageAlt: 'Mapa temático de niveles de presión sonora en Fusagasugá',
     externalUrl: 'https://repositorio.ucundinamarca.edu.co/handle/20.500.12558/549',
     externalLabel: 'Ver en Repositorio UDEC',
   },
@@ -319,10 +352,10 @@ export const projects: ProjectItem[] = [
     title: 'Captura y Procesamiento de Imágenes Hiperespectrales',
     subtitle: 'Operación de sensores aerotransportados · Quimbaya Aerial Services',
     period: '2018 – 2021',
-    category: 'Teledetección',
+    category: 'Imágenes & Sensores',
     badge: 'Sensores Remotos',
     summary:
-      'Captura en aeronave y procesamiento avanzado de imágenes hiperespectrales y multiespectrales de alta resolución para análisis de coberturas, hidrografía y territorio.',
+      'Captura en aeronave, preprocesamiento y procesamiento de imágenes hiperespectrales y multiespectrales para análisis de coberturas, hidrografía y territorio.',
     details:
       'Operación de sistemas aerotransportados (Hasselblad H4D-50, VNIR 1600 y SWIR 320), diseño de planes de vuelo, tramitación aeronáutica ante FAC y Aerocivil, y flujos completos de preprocesamiento radiométrico y geométrico para generación de cartografía multiespectral.',
     deliverables: [
@@ -336,53 +369,53 @@ export const projects: ProjectItem[] = [
   },
   {
     id: 'validacion-igac',
-    title: 'Validación de Ortofotografías e Imágenes Satelitales',
+    title: 'Validación de Imágenes de Dron, Avión y Satélite',
     subtitle: 'Control de calidad y automatización · IGAC',
     period: '2021 – 2025',
     category: 'Automatización & IGAC',
     badge: 'Subdirección Cartográfica',
     summary:
-      'Evaluación técnica, procesamiento y validación de insumos aerofotográficos y satelitales apoyados por modelos geográficos y scripts en Python para automatizar flujos espaciales.',
+      'Evaluación técnica, procesamiento y validación de imágenes capturadas con dron, avión y satélite, apoyados por modelos geográficos y scripts en Python para automatizar flujos espaciales.',
     details:
-      'Aseguramiento continuo de la precisión geométrica, radiométrica y cumplimiento de especificaciones técnicas en proyectos nacionales del IGAC, reduciendo tiempos de verificación mediante scripts de control y modelos automatizados.',
+      'Aseguramiento continuo de la precisión geométrica, radiométrica y cumplimiento de especificaciones técnicas en insumos de dron, avión y satélite para proyectos nacionales del IGAC, reduciendo tiempos de verificación mediante scripts de control y modelos automatizados.',
     deliverables: [
-      'Evaluación técnica de ortofotos e imágenes de satélite, avión y dron',
+      'Evaluación técnica de imágenes de dron, avión y satélite',
       'Scripts en Python y modelos de geoprocesamiento para validaciones masivas',
       'Reportes de conformidad técnica bajo estándares de la Subdirección Cartográfica y Geodésica',
     ],
     technologies: ['Python', 'ArcGIS', 'QGIS', 'Trimble Inpho', 'PostgreSQL'],
     image: igacOrtofotoImg,
-    imageAlt: 'Ortofotografía urbana de alta resolución validada para producción cartográfica',
+    imageAlt: 'Imagen aérea urbana de alta resolución validada para producción cartográfica',
   },
   {
     id: 'planos-vichada',
-    title: 'Planos Prediales y Análisis Multitemporal — Vichada',
-    subtitle: 'Cartografía predial y monitoreo de cambios territoriales',
+    title: 'Generación de Planos Prediales - Vichada',
+    subtitle: 'Cartografía predial y estructuración de información geográfica',
     period: '2022',
     category: 'Catastro',
     summary:
-      'Generación de planos prediales y análisis multitemporales de predios en el departamento del Vichada para evaluar evolución de linderos, uso del suelo y dinámicas territoriales.',
+      'Elaboración y estructuración de planos prediales de diferentes predios en el departamento del Vichada con control topológico y salidas cartográficas estandarizadas.',
     details:
-      'Integración de insumos vectoriales, capas prediales y series temporales de imágenes para producir salidas cartográficas detalladas y diagnósticos confiables sobre cambios espaciales en el tiempo.',
+      'Integración de insumos vectoriales y capas prediales para producir planos detallados y confiables de predios del departamento del Vichada, garantizando consistencia geométrica y de atributos en bases de datos espaciales.',
     deliverables: [
       'Planos prediales normalizados con control topológico',
-      'Comparativos multitemporales de transformación del territorio',
-      'Estructuración de atributos en bases de datos espaciales',
+      'Estructuración de geometrías y atributos en bases de datos espaciales',
+      'Salidas cartográficas listas para gestión predial',
     ],
-    technologies: ['QGIS', 'ArcGIS', 'Bases de Datos Espaciales', 'Análisis Multitemporal'],
+    technologies: ['QGIS', 'ArcGIS', 'Bases de Datos Espaciales', 'Cartografía Predial'],
     image: vichadaPrediosImg,
     imageAlt: 'Mapa vectorial predial y urbano con clasificación cromática por manzanas y vías',
   },
   {
     id: 'cartografia-base',
-    title: 'Digitalización de Ortofotomosaicos y Cartografía Base',
-    subtitle: 'Restitución y estructuración vectorial multiescala',
+    title: 'Digitalización de Fotografías Aéreas y Cartografía Base',
+    subtitle: 'Digitalización y estructuración vectorial multiescala',
     period: '2020 – 2021',
-    category: 'SIG & Cartografía',
+    category: 'Cartografía',
     summary:
-      'Producción de cartografía base vectorial a múltiples escalas mediante restitución y digitalización de fotografías aéreas y ortofotomosaicos.',
+      'Producción de cartografía base vectorial a múltiples escalas mediante digitalización de fotografías aéreas e imágenes de dron, avión y satélite.',
     details:
-      'Captura y validación topológica de redes hidrográficas, infraestructura vial, construcciones, coberturas y toponimia, generando mapas base listos para integración en sistemas de información geográfica.',
+      'Captura y validación topológica de redes hidrográficas, infraestructura vial, construcciones, coberturas y toponimia a partir de fotografías aéreas, generando mapas base listos para integración en sistemas de información geográfica.',
     deliverables: [
       'Capas vectoriales de hidrografía, vías, construcciones y coberturas',
       'Control de calidad topológico y estandarización de simbología',

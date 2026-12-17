@@ -5,6 +5,7 @@
   "description": "Hoja de vida interactiva y portafolio geoespacial de Edison Sebastián Mayorga Cifuentes construida con Astro y Tailwind CSS.",
   "scripts": {
     "dev": "astro dev",
+    "ver": "astro dev --port 4321 --open",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

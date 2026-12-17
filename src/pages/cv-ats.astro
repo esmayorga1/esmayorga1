@@ -1,17 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { profile, experiences, education, skillCategories, projects } from '../data/cv';
 ---
 
 <BaseLayout
-  title={`CV ATS — ${profile.fullName}`}
-  description={`Hoja de vida formato ejecutivo y compatible con ATS de ${profile.fullName}.`}
-  bodyClass="bg-slate-200/80 text-slate-900 antialiased dark:bg-slate-950"
+  title={`Hoja de Vida PDF - ${profile.fullName}`}
+  description={`Hoja de vida ejecutiva y modo ATS imprimible de ${profile.fullName}.`}
+  bodyClass="bg-slate-200 text-slate-900 antialiased dark:bg-[#060A12]"
 >
   <!-- Top Action Toolbar (Hidden on Print) -->
   <div class="no-print sticky top-0 z-40 border-b border-slate-300 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95">
-    <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-      <div class="flex items-center gap-3">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex flex-wrap items-center gap-3">
         <a
           href="/"
           class="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
@@ -20,11 +21,34 @@ import { profile, experiences, education, skillCategories, projects } from '../d
             <line x1="19" y1="12" x2="5" y2="12"></line>
             <polyline points="12 19 5 12 12 5"></polyline>
           </svg>
-          <span>Volver al Portafolio Web</span>
+          <span>Volver al Portafolio</span>
         </a>
-        <span class="hidden text-xs text-slate-500 sm:inline dark:text-slate-400">
-          Formato de una sola columna optimizado para sistemas ATS e impresión PDF
-        </span>
+
+        <!-- Layout Switcher: Executive Visual vs Pure ATS -->
+        <div
+          class="inline-flex rounded-lg border border-slate-300 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-800"
+          role="tablist"
+          aria-label="Seleccionar formato de hoja de vida"
+        >
+          <button
+            id="btn-mode-executive"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            class="cursor-pointer rounded-md bg-emerald-600 px-3 py-1 text-xs font-semibold text-white shadow-sm transition-all"
+          >
+            Diseño Ejecutivo
+          </button>
+          <button
+            id="btn-mode-ats"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            class="cursor-pointer rounded-md px-3 py-1 text-xs font-semibold text-slate-600 transition-all hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+          >
+            ATS Clásico
+          </button>
+        </div>
       </div>
 
       <button
@@ -42,9 +66,255 @@ import { profile, experiences, education, skillCategories, projects } from '../d
     </div>
   </div>
 
-  <!-- Single-Column ATS Paper Sheet -->
-  <main class="mx-auto my-8 max-w-[840px] bg-white px-8 py-10 text-slate-900 shadow-2xl sm:px-12 sm:py-12 print:my-0 print:max-w-none print:px-0 print:py-0 print:shadow-none">
-    <!-- Header -->
+  <!-- ========================================================= -->
+  <!-- MODO 1: DISEÑO EJECUTIVO MODERNO (PREDETERMINADO)         -->
+  <!-- ========================================================= -->
+  <main
+    id="cv-executive"
+    class="mx-auto my-8 max-w-[920px] overflow-hidden rounded-2xl bg-white text-slate-900 shadow-2xl ring-1 ring-slate-900/10 print:my-0 print:max-w-none print:rounded-none print:shadow-none print:ring-0"
+  >
+    <!-- Executive Dark Header Banner -->
+    <header class="relative overflow-hidden bg-[#0B1220] px-8 py-8 text-white sm:px-10 print:px-8 print:py-6">
+      <!-- Subtle geometric accent bar -->
+      <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-500"></div>
+      <svg
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-12 -top-8 h-56 w-80 opacity-15"
+        viewBox="0 0 360 220"
+        fill="none"
+      >
+        <path d="M10 190C80 140 140 120 220 110C290 100 325 60 360 30" stroke="#10B981" stroke-width="1.5" />
+        <path d="M0 210C90 160 155 142 240 130C305 120 335 80 370 50" stroke="#06B6D4" stroke-width="1.2" />
+        <ellipse cx="265" cy="95" rx="75" ry="38" transform="rotate(-14 265 95)" stroke="#10B981" stroke-width="1" stroke-dasharray="4 4" />
+      </svg>
+
+      <div class="relative flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+        <div class="flex-1">
+          <p class="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-emerald-400">
+            {profile.eyebrow}
+          </p>
+          <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-[2.15rem] sm:leading-tight">
+            {profile.fullName}
+          </h1>
+          <p class="mt-1.5 text-sm font-medium text-cyan-300 sm:text-base">
+            {profile.headline}
+          </p>
+
+          <!-- Contact row -->
+          <div class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-200">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>{profile.location}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+              <span>{profile.phoneDisplay}</span>
+            </span>
+            <a href={`mailto:${profile.email}`} class="inline-flex items-center gap-1.5 hover:text-emerald-300">
+              <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span>{profile.email}</span>
+            </a>
+            <a href={profile.githubUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 hover:text-emerald-300">
+              <svg class="h-3.5 w-3.5 text-emerald-400" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>{profile.githubHandle}</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Portrait -->
+        <div class="shrink-0">
+          <div class="h-28 w-24 overflow-hidden rounded-2xl border-2 border-emerald-400/60 bg-slate-800 shadow-lg sm:h-32 sm:w-28">
+            <Image
+              src={profile.avatar}
+              alt={profile.fullName}
+              width={240}
+              height={280}
+              class="h-full w-full object-cover object-top"
+            />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2-Column Executive Body -->
+    <div class="grid grid-cols-1 md:grid-cols-12 print:grid-cols-12">
+      <!-- Left Sidebar (Education + Skills + Highlights) -->
+      <aside class="border-b border-slate-200 bg-slate-50/90 p-7 md:col-span-4 md:border-b-0 md:border-r print:col-span-4 print:border-b-0 print:border-r print:p-6">
+        <!-- Key Stats -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="rounded-xl border border-slate-200 bg-white p-3">
+            <p class="font-display text-lg font-bold text-slate-950">+8 años</p>
+            <p class="text-[11px] font-medium text-emerald-700">Experiencia</p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white p-3">
+            <p class="font-display text-lg font-bold text-slate-950">2026</p>
+            <p class="text-[11px] font-medium text-cyan-700">Innovación IGAC</p>
+          </div>
+        </div>
+
+        <!-- Educación -->
+        <section class="mt-6">
+          <h2 class="border-b border-slate-300 pb-1.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-900">
+            Educación
+          </h2>
+
+          <div class="mt-3.5 space-y-3.5">
+            {education.map((edu) => (
+              <div class="print-break-avoid rounded-xl border border-slate-200/90 bg-white p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)]">
+                <span
+                  class:list={[
+                    'inline-block rounded px-2 py-0.5 font-mono text-[10px] font-semibold',
+                    edu.status === 'Pendiente de título'
+                      ? 'bg-cyan-500/15 text-cyan-800'
+                      : 'bg-emerald-500/15 text-emerald-800',
+                  ]}
+                >
+                  {edu.period}
+                </span>
+                <h3 class="mt-1.5 font-display text-xs font-bold leading-snug text-slate-950">
+                  {edu.degree}
+                </h3>
+                <p class="mt-0.5 text-[11px] font-medium text-slate-600">
+                  {edu.institution}
+                </p>
+                <p class="text-[10px] text-slate-500">{edu.location}</p>
+                {edu.note && (
+                  <p class="mt-1.5 border-t border-slate-100 pt-1.5 text-[10.5px] leading-snug text-cyan-800">
+                    {edu.note}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <!-- Habilidades Técnicas -->
+        <section class="mt-6">
+          <h2 class="border-b border-slate-300 pb-1.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-900">
+            Habilidades Técnicas
+          </h2>
+
+          <div class="mt-3.5 space-y-4">
+            {skillCategories.map((cat) => (
+              <div class="print-break-avoid">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-slate-700">
+                  {cat.shortLabel}
+                </h3>
+                <div class="mt-1.5 flex flex-wrap gap-1.5">
+                  {cat.skills.map((skill) => (
+                    <span class="rounded-md border border-slate-200 bg-white px-2 py-0.5 text-[10.5px] font-medium text-slate-700">
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Main Column (Profile + Experience + Projects) -->
+      <div class="p-7 md:col-span-8 sm:p-8 print:col-span-8 print:p-6">
+        <!-- Perfil Profesional -->
+        <section>
+          <h2 class="border-b border-slate-200 pb-1.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-900">
+            Perfil Profesional
+          </h2>
+
+          <div class="mt-3 space-y-2.5 text-[12.5px] leading-relaxed text-slate-700">
+            {profile.aboutParagraphs.map((paragraph) => (
+              <p>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <!-- Experiencia Profesional -->
+        <section class="mt-6">
+          <h2 class="border-b border-slate-200 pb-1.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-900">
+            Experiencia Profesional
+          </h2>
+
+          <div class="relative mt-4 space-y-4 before:absolute before:bottom-2 before:left-[5px] before:top-2 before:w-px before:bg-slate-200">
+            {experiences.map((exp, idx) => (
+              <article class="print-break-avoid relative pl-6">
+                <span
+                  class:list={[
+                    'absolute left-0 top-1.5 h-3 w-3 rounded-full border-2 border-white shadow-sm',
+                    idx === 0 ? 'bg-emerald-500' : 'bg-cyan-500',
+                  ]}
+                ></span>
+
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 class="font-display text-sm font-bold text-slate-950">
+                    {exp.role}
+                  </h3>
+                  <span class="rounded-md bg-slate-100 px-2 py-0.5 font-mono text-[10.5px] font-semibold text-slate-700">
+                    {exp.exactDates}
+                  </span>
+                </div>
+
+                <p class="mt-0.5 text-xs font-semibold text-emerald-700">
+                  {exp.company}
+                  {exp.department && <span class="font-normal text-slate-500"> - {exp.department}</span>}
+                </p>
+
+                <ul class="mt-2 space-y-1 text-[12px] leading-snug text-slate-700">
+                  {exp.highlights.map((item) => (
+                    <li class="flex items-start gap-2">
+                      <span class="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-500"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <!-- Proyectos Destacados -->
+        <section class="mt-6">
+          <h2 class="border-b border-slate-200 pb-1.5 font-display text-xs font-bold uppercase tracking-[0.16em] text-slate-900">
+            Proyectos Destacados
+          </h2>
+
+          <div class="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            {projects.slice(0, 4).map((proj) => (
+              <div class="print-break-avoid rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-[10px] font-semibold text-emerald-700">{proj.category}</span>
+                  <span class="font-mono text-[10px] text-slate-500">{proj.period}</span>
+                </div>
+                <h3 class="mt-1 font-display text-xs font-bold text-slate-950">
+                  {proj.title}
+                </h3>
+                <p class="mt-1 text-[11px] leading-snug text-slate-600">
+                  {proj.summary}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODO 2: ATS CLÁSICO DE UNA COLUMNA (OPCIONAL 1 CLIC)      -->
+  <!-- ========================================================= -->
+  <main
+    id="cv-ats-plain"
+    class="mx-auto my-8 hidden max-w-[840px] bg-white px-8 py-10 text-slate-900 shadow-2xl sm:px-12 sm:py-12 print:my-0 print:max-w-none print:px-0 print:py-0 print:shadow-none"
+  >
     <header class="border-b-2 border-slate-900 pb-4">
       <h1 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-950 sm:text-3xl">
         {profile.fullName}
@@ -67,7 +337,6 @@ import { profile, experiences, education, skillCategories, projects } from '../d
       </div>
     </header>
 
-    <!-- Perfil Profesional -->
     <section class="mt-5">
       <h2 class="border-b border-slate-300 pb-1 font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-900">
         Perfil Profesional
@@ -79,7 +348,6 @@ import { profile, experiences, education, skillCategories, projects } from '../d
       </div>
     </section>
 
-    <!-- Experiencia Profesional -->
     <section class="mt-6">
       <h2 class="border-b border-slate-300 pb-1 font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-900">
         Experiencia Profesional
@@ -96,7 +364,7 @@ import { profile, experiences, education, skillCategories, projects } from '../d
               </span>
             </div>
             <p class="text-xs font-semibold text-slate-700">
-              {exp.company}{exp.department ? ` — ${exp.department}` : ''} · {exp.location}
+              {exp.company}{exp.department ? ` - ${exp.department}` : ''} · {exp.location}
             </p>
             <ul class="mt-1.5 list-disc space-y-1 pl-5 text-[12.5px] leading-snug text-slate-800">
               {exp.highlights.map((item) => (
@@ -108,7 +376,6 @@ import { profile, experiences, education, skillCategories, projects } from '../d
       </div>
     </section>
 
-    <!-- Educación -->
     <section class="mt-6">
       <h2 class="border-b border-slate-300 pb-1 font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-900">
         Educación
@@ -118,7 +385,8 @@ import { profile, experiences, education, skillCategories, projects } from '../d
           <div class="print-break-avoid flex flex-wrap items-baseline justify-between gap-2 text-[13px]">
             <div>
               <span class="font-bold text-slate-950">{edu.degree}</span>
-              <span class="text-slate-700"> — {edu.institution}, {edu.location}</span>
+              <span class="text-slate-700"> - {edu.institution}, {edu.location}</span>
+              {edu.note && <span class="block text-xs text-slate-600">{edu.note}</span>}
             </div>
             <span class="font-mono text-xs font-medium text-slate-600">{edu.period}</span>
           </div>
@@ -126,7 +394,6 @@ import { profile, experiences, education, skillCategories, projects } from '../d
       </div>
     </section>
 
-    <!-- Habilidades Técnicas -->
     <section class="mt-6">
       <h2 class="border-b border-slate-300 pb-1 font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-900">
         Habilidades Técnicas
@@ -141,7 +408,6 @@ import { profile, experiences, education, skillCategories, projects } from '../d
       </div>
     </section>
 
-    <!-- Proyectos Destacados -->
     <section class="mt-6">
       <h2 class="border-b border-slate-300 pb-1 font-display text-xs font-bold uppercase tracking-[0.14em] text-slate-900">
         Proyectos y Logros Destacados
@@ -161,6 +427,34 @@ import { profile, experiences, education, skillCategories, projects } from '../d
   </main>
 
   <script is:inline>
+    const btnExec = document.getElementById('btn-mode-executive');
+    const btnAts = document.getElementById('btn-mode-ats');
+    const viewExec = document.getElementById('cv-executive');
+    const viewAts = document.getElementById('cv-ats-plain');
+
+    function setMode(mode) {
+      const isExec = mode === 'executive';
+      viewExec?.classList.toggle('hidden', !isExec);
+      viewAts?.classList.toggle('hidden', isExec);
+
+      btnExec?.classList.toggle('bg-emerald-600', isExec);
+      btnExec?.classList.toggle('text-white', isExec);
+      btnExec?.classList.toggle('shadow-sm', isExec);
+      btnExec?.classList.toggle('text-slate-600', !isExec);
+      btnExec?.classList.toggle('dark:text-slate-300', !isExec);
+      btnExec?.setAttribute('aria-selected', String(isExec));
+
+      btnAts?.classList.toggle('bg-emerald-600', !isExec);
+      btnAts?.classList.toggle('text-white', !isExec);
+      btnAts?.classList.toggle('shadow-sm', !isExec);
+      btnAts?.classList.toggle('text-slate-600', isExec);
+      btnAts?.classList.toggle('dark:text-slate-300', isExec);
+      btnAts?.setAttribute('aria-selected', String(!isExec));
+    }
+
+    btnExec?.addEventListener('click', () => setMode('executive'));
+    btnAts?.addEventListener('click', () => setMode('ats'));
+
     document.getElementById('print-cv-btn')?.addEventListener('click', () => {
       window.print();
     });
